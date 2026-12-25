@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsProfile(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validProfile(userId) {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'uid',
+          'name',
+          'email',
+          'phone',
+          'location',
+          'budget',
+          'plan',
+          'goals',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'phone',
+          'location',
+          'budget',
+          'plan',
+          'goals',
+          'createdAt'
+        ])
+        && data.uid == userId
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.email == request.auth.token.email
+        && data.phone is string
+        && data.phone.size() <= 40
+        && data.location is string
+        && data.location.size() <= 120
+        && data.budget is string
+        && data.budget.size() <= 40
+        && data.plan in ['', 'starter', 'growth', 'diaspora']
+        && data.goals is string
+        && data.goals.size() <= 2000;
+    }
+
+    match /users/{userId} {
+      allow create: if ownsProfile(userId)
+        && validProfile(userId)
+        && request.resource.data.createdAt == request.time;
+      allow read: if ownsProfile(userId);
+      allow update: if ownsProfile(userId)
+        && validProfile(userId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if ownsProfile(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

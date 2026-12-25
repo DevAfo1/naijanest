@@ -39,11 +39,12 @@ export function Select({ value, onValueChange, children }: SelectProps) {
 }
 
 type SelectTriggerProps = {
+  id?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function SelectTrigger({ className, children }: SelectTriggerProps) {
+export function SelectTrigger({ id, className, children }: SelectTriggerProps) {
   const select = useSelectContext();
   const placeholder = Children.toArray(children).find(
     (child): child is ReactElement<{ placeholder?: string }> =>
@@ -57,6 +58,7 @@ export function SelectTrigger({ className, children }: SelectTriggerProps) {
 
   return (
     <select
+      id={id}
       className={className}
       value={select.value}
       onChange={handleChange}

@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
+import { getSignupErrorMessage } from "@/lib/signup-errors";
 
 type Props = {
   selectedPlan: string;
@@ -40,6 +41,8 @@ const initialForm = {
   location: "",
   budget: "",
   message: "",
+  password: "",
+  confirmPassword: "",
 };
 
 export function LeadForm({ selectedPlan, onPlanChange }: Props) {
@@ -50,14 +53,39 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
   const update = (key: keyof typeof initialForm, value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (form.password !== form.confirmPassword) {
+      toast.error("Your passwords do not match.");
+      return;
+    }
+
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+
+    try {
+      const { createFirebaseAccount } = await import("@/lib/signup");
+      await createFirebaseAccount({
+        ...form,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        location: form.location.trim(),
+        plan: selectedPlan,
+        goals: form.message.trim(),
+      });
+
+      setForm((current) => ({
+        ...current,
+        password: "",
+        confirmPassword: "",
+      }));
       setDone(true);
-      toast.success("Demo complete — no details were sent.");
-    }, 650);
+      toast.success("Your NaijaNest account is ready.");
+    } catch (error) {
+      toast.error(getSignupErrorMessage(error));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -72,15 +100,15 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
             Make room for better business.
           </h2>
           <p className="mt-5 text-sm leading-7 text-[#68786e] sm:text-base">
-            Tell us a little about your work and explore the NaijaNest sign-up
-            experience. Thoughtful tools for the way property moves here.
+            Create your NaijaNest account and keep buyer details, follow-ups and
+            next steps together in one workspace.
           </p>
 
           <div className="mt-9 space-y-4">
             {[
               "Built around Nigerian property conversations",
               "Buyer context and follow-ups, together",
-              "Simple enough to start in minutes",
+              "Your account and profile, protected by Firebase",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#dce8d9] text-[#47714f]">
@@ -98,8 +126,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
               <ShieldCheck className="size-5" />
             </span>
             <p className="max-w-xs text-xs leading-5 text-[#6e7c72]">
-              Your details stay in this browser demo. They are not sent or
-              stored.
+              Firestore rules restrict your profile to its authenticated owner.
             </p>
           </div>
         </div>
@@ -112,14 +139,15 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                   <CheckCircle2 className="size-8" strokeWidth={1.7} />
                 </span>
                 <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a17d47]">
-                  Preview complete
+                  Account created
                 </p>
                 <h3 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#173c31]">
-                  Thank you, {form.name.split(" ")[0] || "friend"}.
+                  Welcome, {form.name.split(" ")[0] || "friend"}.
                 </h3>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-[#718078]">
-                  This is a front-end preview. Your contact details were not
-                  sent or saved.
+                  Your NaijaNest profile has been saved. Your password is
+                  managed by Firebase Authentication and is never stored in
+                  your profile.
                 </p>
                 <Button
                   variant="outline"
@@ -127,6 +155,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                   onClick={() => {
                     setDone(false);
                     setForm(initialForm);
+                    onPlanChange("");
                   }}
                 >
                   Back to the form
@@ -141,7 +170,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                       Start with the essentials
                     </p>
                     <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#173c31] sm:text-[28px]">
-                      Tell us about your business
+                      Create your account
                     </h3>
                   </div>
                   <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#638267] sm:flex">
@@ -158,6 +187,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                       <Input
                         id="name"
                         autoComplete="name"
+                        maxLength={120}
                         placeholder="e.g. Chidinma Okafor"
                         value={form.name}
                         onChange={(event) => update("name", event.target.value)}
@@ -173,9 +203,47 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                         id="email"
                         type="email"
                         autoComplete="email"
+                        maxLength={320}
                         placeholder="you@agency.com"
                         value={form.email}
                         onChange={(event) => update("email", event.target.value)}
+                        required
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="password" className="text-xs font-semibold text-[#40594b]">
+                        Password
+                      </Label>
+                      <Input
+                        id="password"
+                        type="password"
+                        autoComplete="new-password"
+                        minLength={8}
+                        maxLength={128}
+                        placeholder="At least 8 characters"
+                        value={form.password}
+                        onChange={(event) => update("password", event.target.value)}
+                        required
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="confirmPassword" className="text-xs font-semibold text-[#40594b]">
+                        Confirm password
+                      </Label>
+                      <Input
+                        id="confirmPassword"
+                        type="password"
+                        autoComplete="new-password"
+                        minLength={8}
+                        maxLength={128}
+                        placeholder="Enter it again"
+                        value={form.confirmPassword}
+                        onChange={(event) => update("confirmPassword", event.target.value)}
                         required
                         className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                       />
@@ -191,6 +259,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                         id="phone"
                         type="tel"
                         autoComplete="tel"
+                        maxLength={40}
                         placeholder="+234 800 000 0000"
                         value={form.phone}
                         onChange={(event) => update("phone", event.target.value)}
@@ -204,6 +273,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                       <Input
                         id="location"
                         autoComplete="address-level2"
+                        maxLength={120}
                         placeholder="Lagos, Nigeria"
                         value={form.location}
                         onChange={(event) => update("location", event.target.value)}
@@ -213,14 +283,14 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-xs font-semibold text-[#40594b]">
+                    <Label htmlFor="budget" className="text-xs font-semibold text-[#40594b]">
                       Typical buyer budget
                     </Label>
                     <Select
                       value={form.budget}
                       onValueChange={(value) => update("budget", value)}
                     >
-                      <SelectTrigger className="h-12 w-full rounded-xl border border-[#173c3120] bg-[#fcfcf9] px-4 text-left text-sm text-[#52655b] focus:outline-none focus:ring-2 focus:ring-[#779078]">
+                      <SelectTrigger id="budget" className="h-12 w-full rounded-xl border border-[#173c3120] bg-[#fcfcf9] px-4 text-left text-sm text-[#52655b] focus:outline-none focus:ring-2 focus:ring-[#779078]">
                         <SelectValue placeholder="Choose a range" />
                       </SelectTrigger>
                       <SelectContent>
@@ -278,6 +348,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                     </Label>
                     <Textarea
                       id="message"
+                      maxLength={2000}
                       placeholder="What would make follow-up easier for you?"
                       value={form.message}
                       onChange={(event) => update("message", event.target.value)}
@@ -293,18 +364,18 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                     {submitting ? (
                       <>
                         <Loader2 className="mr-2 size-4 animate-spin" />
-                        Preparing preview...
+                        Creating your account...
                       </>
                     ) : (
                       <>
-                        Explore the sign-up flow
+                        Create my account
                         <ArrowRight className="ml-2 size-4" />
                       </>
                     )}
                   </Button>
                   <p className="flex items-center justify-center gap-1.5 text-center text-[10px] leading-5 text-[#869187]">
                     <ShieldCheck className="size-3.5 shrink-0" />
-                    Demo only — nothing is transmitted or stored.
+                    Your password is only used by Firebase Authentication.
                   </p>
                 </form>
               </>
