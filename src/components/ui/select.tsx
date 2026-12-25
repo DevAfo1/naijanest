@@ -75,8 +75,8 @@ export function SelectValue(_props: { placeholder?: string }) {
   return null;
 }
 
-export function SelectContent({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+export function SelectContent(_props: { children: ReactNode }) {
+  return null;
 }
 
 export function SelectItem({

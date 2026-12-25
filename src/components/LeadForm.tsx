@@ -55,6 +55,11 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!form.name.trim()) {
+      toast.error("Enter your name.");
+      return;
+    }
+
     if (form.password !== form.confirmPassword) {
       toast.error("Your passwords do not match.");
       return;
@@ -149,18 +154,6 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                   managed by Firebase Authentication and is never stored in
                   your profile.
                 </p>
-                <Button
-                  variant="outline"
-                  className="mt-7 h-11 rounded-full border-[#173c3125] px-5 text-[#315344] hover:bg-[#f3f5ef]"
-                  onClick={() => {
-                    setDone(false);
-                    setForm(initialForm);
-                    onPlanChange("");
-                  }}
-                >
-                  Back to the form
-                  <ArrowRight className="ml-2 size-4" />
-                </Button>
               </div>
             ) : (
               <>

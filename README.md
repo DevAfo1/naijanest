@@ -16,7 +16,8 @@ Create a production build with `npm run build`.
 ## Firebase setup
 
 1. Create a Firebase project and register a web app.
-2. In Firebase Authentication, enable the Email/Password sign-in provider.
+2. In Firebase Authentication, enable the Email/Password sign-in provider and
+   add the deployed Vercel domain under Authorized domains.
 3. Create a Cloud Firestore database in Native mode.
 4. Copy `.env.example` to `.env.local` and fill in the web app's API key, auth
    domain, project ID, and app ID. Add the same `VITE_FIREBASE_*` values to the
