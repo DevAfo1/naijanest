@@ -10,7 +10,7 @@ export default function App() {
   const [selectedPlan, setSelectedPlan] = useState<string>("");
 
   return (
-    <div className="min-h-screen bg-emerald-50/40 text-slate-900 antialiased">
+    <div id="top" className="min-h-screen bg-[#fbfaf6] text-[#173c31] antialiased">
       <Header />
       <main>
         <Hero />

@@ -1,4 +1,13 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Loader2,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,8 +21,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { toast } from "sonner";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
 
 type Props = {
   selectedPlan: string;
@@ -21,171 +28,200 @@ type Props = {
 };
 
 const plans = [
-  { id: "starter", name: "Starter", desc: "Solo agent, up to 50 leads/mo" },
-  { id: "growth", name: "Growth", desc: "Small team, unlimited leads" },
-  { id: "diaspora", name: "Diaspora", desc: "Multi-currency & remote buyers" },
+  { id: "starter", name: "Starter", desc: "For a solo agent" },
+  { id: "growth", name: "Growth", desc: "For a growing team" },
+  { id: "diaspora", name: "Diaspora", desc: "For remote buyers" },
 ];
+
+const initialForm = {
+  name: "",
+  email: "",
+  phone: "",
+  location: "",
+  budget: "",
+  message: "",
+};
 
 export function LeadForm({ selectedPlan, onPlanChange }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    location: "",
-    budget: "",
-    message: "",
-  });
+  const [form, setForm] = useState(initialForm);
 
-  const update = (key: keyof typeof form, value: string) =>
-    setForm((f) => ({ ...f, [key]: value }));
+  const update = (key: keyof typeof initialForm, value: string) =>
+    setForm((current) => ({ ...current, [key]: value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email) {
-      toast.error("Please add your name and email.");
-      return;
-    }
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
       setDone(true);
-      toast.success("You're on the list! We'll reach out within 48 hours.");
-    }, 900);
+      toast.success("Demo complete — no details were sent.");
+    }, 650);
   };
 
   return (
-    <section id="lead" className="bg-emerald-50/60 py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-5">
-        <div className="md:col-span-2">
-          <span className="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-            Get started
-          </span>
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-emerald-950 md:text-4xl">
-            Claim your free workspace.
+    <section id="lead" className="relative overflow-hidden bg-[#eff0e8] py-20 sm:py-28">
+      <div className="pointer-events-none absolute -right-36 -top-40 size-[480px] rounded-full bg-[#dfe8dc] opacity-80 blur-3xl" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
+        <div className="max-w-lg">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a17d47] sm:text-[11px]">
+            Your next chapter starts here
+          </p>
+          <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#173c31] sm:text-5xl">
+            Make room for better business.
           </h2>
-          <p className="mt-4 text-lg text-emerald-900/60">
-            Tell us about your business and we'll set you up — completely free,
-            no card required. Perfect for agents serving Nigeria and Nigerians
-            abroad.
+          <p className="mt-5 text-sm leading-7 text-[#68786e] sm:text-base">
+            Tell us a little about your work and explore the NaijaNest sign-up
+            experience. Thoughtful tools for the way property moves here.
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-9 space-y-4">
             {[
-              "Free forever for solo agents",
-              "Diaspora-friendly lead capture",
-              "WhatsApp & email follow-ups",
-              "No setup fee, cancel anytime",
+              "Built around Nigerian property conversations",
+              "Buyer context and follow-ups, together",
+              "Simple enough to start in minutes",
             ].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
-                <span className="text-sm font-medium text-emerald-900/80">
+              <div key={item} className="flex items-start gap-3">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#dce8d9] text-[#47714f]">
+                  <Check className="size-3" strokeWidth={2.5} />
+                </span>
+                <span className="text-sm font-medium leading-6 text-[#50665a]">
                   {item}
                 </span>
               </div>
             ))}
           </div>
+
+          <div className="mt-10 flex items-center gap-3 border-t border-[#173c3118] pt-6">
+            <span className="flex size-10 items-center justify-center rounded-full bg-[#173c31] text-[#ead49b]">
+              <ShieldCheck className="size-5" />
+            </span>
+            <p className="max-w-xs text-xs leading-5 text-[#6e7c72]">
+              Your details stay in this browser demo. They are not sent or
+              stored.
+            </p>
+          </div>
         </div>
 
-        <div className="md:col-span-3">
-          <Card className="rounded-2xl border-emerald-900/10 bg-white shadow-xl shadow-emerald-900/5">
-            <CardContent className="p-6 md:p-8">
-              {done ? (
-                <div className="flex flex-col items-center py-12 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700/10">
-                    <CheckCircle2 className="h-7 w-7 text-emerald-700" />
+        <Card className="relative rounded-[1.8rem] border border-white/80 bg-white shadow-[0_24px_70px_#263c2d12] sm:rounded-[2rem]">
+          <CardContent className="p-5 sm:p-8 lg:p-10">
+            {done ? (
+              <div className="flex min-h-[440px] flex-col items-center justify-center px-2 py-10 text-center">
+                <span className="flex size-16 items-center justify-center rounded-full bg-[#e8f0e5] text-[#47714f]">
+                  <CheckCircle2 className="size-8" strokeWidth={1.7} />
+                </span>
+                <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#a17d47]">
+                  Preview complete
+                </p>
+                <h3 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#173c31]">
+                  Thank you, {form.name.split(" ")[0] || "friend"}.
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-6 text-[#718078]">
+                  This is a front-end preview. Your contact details were not
+                  sent or saved.
+                </p>
+                <Button
+                  variant="outline"
+                  className="mt-7 h-11 rounded-full border-[#173c3125] px-5 text-[#315344] hover:bg-[#f3f5ef]"
+                  onClick={() => {
+                    setDone(false);
+                    setForm(initialForm);
+                  }}
+                >
+                  Back to the form
+                  <ArrowRight className="ml-2 size-4" />
+                </Button>
+              </div>
+            ) : (
+              <>
+                <div className="mb-7 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a17d47]">
+                      Start with the essentials
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#173c31] sm:text-[28px]">
+                      Tell us about your business
+                    </h3>
                   </div>
-                  <h3 className="mt-4 font-serif text-2xl font-bold text-emerald-950">
-                    You're all set, {form.name.split(" ")[0] || "friend"}!
-                  </h3>
-                  <p className="mt-2 max-w-sm text-sm text-emerald-900/60">
-                    We've received your details. A member of our team will reach
-                    out within 48 hours to activate your free workspace.
-                  </p>
-                  <Button
-                    variant="outline"
-                    className="mt-6 rounded-full border-emerald-700/30 text-emerald-900 hover:bg-emerald-50"
-                    onClick={() => {
-                      setDone(false);
-                      setForm({
-                        name: "",
-                        email: "",
-                        phone: "",
-                        location: "",
-                        budget: "",
-                        message: "",
-                      });
-                    }}
-                  >
-                    Submit another
-                  </Button>
+                  <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#638267] sm:flex">
+                    <Send className="size-5" />
+                  </span>
                 </div>
-              ) : (
+
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="name" className="text-emerald-950">
-                        Full name
+                      <Label htmlFor="name" className="text-xs font-semibold text-[#40594b]">
+                        Your name
                       </Label>
                       <Input
                         id="name"
-                        placeholder="Chidinma Okafor"
+                        autoComplete="name"
+                        placeholder="e.g. Chidinma Okafor"
                         value={form.name}
-                        onChange={(e) => update("name", e.target.value)}
-                        className="rounded-xl border-emerald-900/15 focus-visible:ring-emerald-600"
+                        onChange={(event) => update("name", event.target.value)}
+                        required
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-emerald-950">
-                        Email
+                      <Label htmlFor="email" className="text-xs font-semibold text-[#40594b]">
+                        Work email
                       </Label>
                       <Input
                         id="email"
                         type="email"
+                        autoComplete="email"
                         placeholder="you@agency.com"
                         value={form.email}
-                        onChange={(e) => update("email", e.target.value)}
-                        className="rounded-xl border-emerald-900/15 focus-visible:ring-emerald-600"
+                        onChange={(event) => update("email", event.target.value)}
+                        required
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                       />
                     </div>
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="phone" className="text-emerald-950">
+                      <Label htmlFor="phone" className="text-xs font-semibold text-[#40594b]">
                         Phone / WhatsApp
                       </Label>
                       <Input
                         id="phone"
+                        type="tel"
+                        autoComplete="tel"
                         placeholder="+234 800 000 0000"
                         value={form.phone}
-                        onChange={(e) => update("phone", e.target.value)}
-                        className="rounded-xl border-emerald-900/15 focus-visible:ring-emerald-600"
+                        onChange={(event) => update("phone", event.target.value)}
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="location" className="text-emerald-950">
+                      <Label htmlFor="location" className="text-xs font-semibold text-[#40594b]">
                         Where are you based?
                       </Label>
                       <Input
                         id="location"
+                        autoComplete="address-level2"
                         placeholder="Lagos, Nigeria"
                         value={form.location}
-                        onChange={(e) => update("location", e.target.value)}
-                        className="rounded-xl border-emerald-900/15 focus-visible:ring-emerald-600"
+                        onChange={(event) => update("location", event.target.value)}
+                        className="h-12 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-emerald-950">Monthly budget</Label>
+                    <Label className="text-xs font-semibold text-[#40594b]">
+                      Typical buyer budget
+                    </Label>
                     <Select
                       value={form.budget}
-                      onValueChange={(v) => update("budget", v)}
+                      onValueChange={(value) => update("budget", value)}
                     >
-                      <SelectTrigger className="rounded-xl border-emerald-900/15 focus:ring-emerald-600">
-                        <SelectValue placeholder="Select a range" />
+                      <SelectTrigger className="h-12 w-full rounded-xl border border-[#173c3120] bg-[#fcfcf9] px-4 text-left text-sm text-[#52655b] focus:outline-none focus:ring-2 focus:ring-[#779078]">
+                        <SelectValue placeholder="Choose a range" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="under-1m">Under ₦1M</SelectItem>
@@ -199,75 +235,82 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                     </Select>
                   </div>
 
-                  <div className="space-y-3">
-                    <Label className="text-emerald-950">Choose your plan</Label>
+                  <fieldset className="space-y-3">
+                    <legend className="text-xs font-semibold text-[#40594b]">
+                      What best describes your work?
+                    </legend>
                     <RadioGroup
                       value={selectedPlan}
                       onValueChange={onPlanChange}
-                      className="grid gap-3 sm:grid-cols-3"
+                      className="grid gap-2 sm:grid-cols-3"
                     >
-                      {plans.map((p) => (
+                      {plans.map((plan) => (
                         <Label
-                          key={p.id}
-                          htmlFor={p.id}
-                          className={`flex cursor-pointer flex-col gap-1 rounded-xl border p-3 transition-colors ${
-                            selectedPlan === p.id
-                              ? "border-emerald-700 bg-emerald-50"
-                              : "border-emerald-900/15 hover:bg-emerald-50/50"
+                          key={plan.id}
+                          htmlFor={plan.id}
+                          className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition-colors ${
+                            selectedPlan === plan.id
+                              ? "border-[#5c8062] bg-[#f0f4ed]"
+                              : "border-[#173c3118] bg-[#fcfcf9] hover:bg-[#f6f7f2]"
                           }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <RadioGroupItem value={p.id} id={p.id} />
-                            <span className="text-sm font-semibold text-emerald-950">
-                              {p.name}
+                          <RadioGroupItem
+                            value={plan.id}
+                            id={plan.id}
+                            className="mt-0.5 accent-[#315d49]"
+                          />
+                          <span>
+                            <span className="block text-xs font-bold text-[#264537]">
+                              {plan.name}
                             </span>
-                          </div>
-                          <span className="text-xs text-emerald-900/60">
-                            {p.desc}
+                            <span className="mt-1 block text-[10px] leading-4 text-[#7b877e]">
+                              {plan.desc}
+                            </span>
                           </span>
                         </Label>
                       ))}
                     </RadioGroup>
-                  </div>
+                  </fieldset>
 
                   <div className="space-y-2">
-                    <Label htmlFor="message" className="text-emerald-950">
-                      Anything else? (optional)
+                    <Label htmlFor="message" className="text-xs font-semibold text-[#40594b]">
+                      A note about your goals <span className="font-normal text-[#9aa49b]">(optional)</span>
                     </Label>
                     <Textarea
                       id="message"
-                      placeholder="Tell us about your listings or the clients you're targeting..."
+                      placeholder="What would make follow-up easier for you?"
                       value={form.message}
-                      onChange={(e) => update("message", e.target.value)}
-                      className="min-h-24 rounded-xl border-emerald-900/15 focus-visible:ring-emerald-600"
+                      onChange={(event) => update("message", event.target.value)}
+                      className="min-h-24 rounded-xl border-[#173c3120] bg-[#fcfcf9] px-4 py-3 text-sm text-[#173c31] placeholder:text-[#a3ada4] focus-visible:ring-[#779078]"
                     />
                   </div>
 
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-full bg-emerald-700 py-6 text-base font-semibold text-white shadow-md shadow-emerald-700/20 hover:bg-emerald-800"
+                    className="h-[52px] w-full rounded-full bg-[#164334] text-sm font-semibold text-white shadow-[0_8px_20px_#16433420] transition-colors hover:bg-[#0f3528]"
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Submitting...
+                        <Loader2 className="mr-2 size-4 animate-spin" />
+                        Preparing preview...
                       </>
                     ) : (
                       <>
-                        <Send className="mr-2 h-4 w-4" />
-                        Claim my free workspace
+                        Explore the sign-up flow
+                        <ArrowRight className="ml-2 size-4" />
                       </>
                     )}
                   </Button>
-                  <p className="text-center text-xs text-emerald-900/50">
-                    We respect your privacy. No spam, ever.
+                  <p className="flex items-center justify-center gap-1.5 text-center text-[10px] leading-5 text-[#869187]">
+                    <ShieldCheck className="size-3.5 shrink-0" />
+                    Demo only — nothing is transmitted or stored.
                   </p>
                 </form>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </section>
   );

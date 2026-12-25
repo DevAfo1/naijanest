@@ -1,66 +1,60 @@
-import { Home, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Home, Mail, Phone } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-emerald-900/10 bg-emerald-950 text-emerald-100">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
-              <Home className="h-5 w-5" />
-            </span>
-            <span className="font-serif text-xl font-bold text-white">
-              NaijaNest
-            </span>
+    <footer id="about" className="bg-[#102e25] text-[#e9ede4]">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
+        <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-[1.4fr_0.7fr_0.9fr] md:gap-16">
+          <div>
+            <a href="#" className="inline-flex items-center gap-3" aria-label="NaijaNest home">
+              <span className="flex size-10 items-center justify-center rounded-[14px] bg-[#f0d99f] text-[#173c31]">
+                <Home className="size-5" strokeWidth={1.8} />
+              </span>
+              <span className="font-serif text-xl font-semibold tracking-tight text-white">
+                NaijaNest
+              </span>
+            </a>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-[#d3ddd3]/65">
+              A thoughtful workspace for Nigerian property professionals and the
+              conversations that move business forward.
+            </p>
           </div>
-          <p className="mt-4 max-w-xs text-sm text-emerald-100/60">
-            Free lead capture and follow-up for Nigerian real estate agents
-            serving clients at home and in the diaspora.
-          </p>
+
+          <div>
+            <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9c48e]">
+              Explore
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-[#e6ebe3]/75">
+              <li><a href="#features" className="transition-colors hover:text-white">Platform</a></li>
+              <li><a href="#how" className="transition-colors hover:text-white">How it works</a></li>
+              <li><a href="#lead" className="transition-colors hover:text-white">Get started</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9c48e]">
+              Say hello
+            </h2>
+            <ul className="mt-5 space-y-3 text-sm text-[#e6ebe3]/75">
+              <li>
+                <a href="mailto:hello@naijanest.ng" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+                  <Mail className="size-4 text-[#d9c48e]" />
+                  hello@naijanest.ng
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="size-4 text-[#d9c48e]" />
+                +234 800 000 0000
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wide text-emerald-300">
-            Explore
-          </h4>
-          <ul className="mt-4 space-y-2 text-sm text-emerald-100/70">
-            <li>
-              <a href="#features" className="transition-colors hover:text-white">
-                Why Us
-              </a>
-            </li>
-            <li>
-              <a href="#how" className="transition-colors hover:text-white">
-                How It Works
-              </a>
-            </li>
-            <li>
-              <a href="#lead" className="transition-colors hover:text-white">
-                Get Started
-              </a>
-            </li>
-          </ul>
+        <div className="flex flex-col gap-3 pt-6 text-[10px] text-[#d3ddd3]/50 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} NaijaNest. Built with care in Nigeria.</span>
+          <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
         </div>
-
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wide text-emerald-300">
-            Contact
-          </h4>
-          <ul className="mt-4 space-y-3 text-sm text-emerald-100/70">
-            <li className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-emerald-400" />
-              hello@naijanest.ng
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-emerald-400" />
-              +234 800 000 0000
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-emerald-100/10 py-6 text-center text-xs text-emerald-100/50">
-        © {new Date().getFullYear()} NaijaNest. Built for Nigerian real estate.
       </div>
     </footer>
   );
