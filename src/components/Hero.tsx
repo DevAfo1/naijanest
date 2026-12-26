@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowRight,
   Check,
   Globe2,
@@ -18,18 +17,19 @@ export function Hero() {
         <div className="relative z-10 max-w-2xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#16433420] bg-white/70 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#315d49] shadow-sm sm:text-[11px]">
             <span className="size-1.5 rounded-full bg-[#c69551]" />
-            Built for property professionals in Nigeria
+            A calmer sales desk for property teams
           </div>
 
           <h1 className="max-w-[680px] font-serif text-[clamp(2.85rem,6.1vw,5.25rem)] font-medium leading-[0.99] tracking-[-0.055em] text-[#173c31]">
-            Great property.
+            Find the right buyer.
             <br />
-            <span className="italic text-[#65866c]">Better follow-through.</span>
+            <span className="italic text-[#65866c]">Keep every deal moving.</span>
           </h1>
 
           <p className="mt-7 max-w-[530px] text-base leading-7 text-[#596b60] sm:text-lg sm:leading-8">
-            Keep every buyer conversation moving. NaijaNest brings your inquiries,
-            follow-ups and next steps into one calm, simple workspace.
+            Bring buyer inquiries, property interests, WhatsApp follow-ups and
+            deal progress into one place—built around how property is sold
+            across Nigeria.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -38,17 +38,17 @@ export function Hero() {
               size="lg"
               className="h-[54px] rounded-full bg-[#164334] px-7 text-[14px] font-semibold text-white shadow-[0_12px_26px_#16433424] transition-transform hover:-translate-y-0.5 hover:bg-[#0f3528]"
             >
-              <a href="#lead">
-                Claim your free workspace
+              <a href="/workspace">
+                Try the free workspace
                 <ArrowRight className="ml-2.5 size-4" />
               </a>
             </Button>
             <a
-              href="#how"
+              href="#features"
               className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[#315344] transition-colors hover:bg-white/70"
             >
-              See how it works
-              <ArrowDown className="size-4" />
+              Explore the toolkit
+              <ArrowRight className="size-4" />
             </a>
           </div>
 
@@ -68,8 +68,8 @@ export function Hero() {
               ))}
             </div>
             <p className="text-xs leading-5 text-[#67786d]">
-              A clearer way to work for
-              <br className="sm:hidden" /> independent agents and teams
+              For independent agents,
+              <br className="sm:hidden" /> brokerages and property teams
             </p>
             <div className="hidden h-8 w-px bg-[#173c3120] sm:block" />
             <div className="flex items-center gap-2 text-xs font-semibold text-[#315344]">
@@ -139,7 +139,7 @@ export function Hero() {
 
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/70 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.11em] text-[#345542] shadow-sm backdrop-blur sm:left-6 sm:top-6 sm:px-3.5">
                 <Sparkles className="size-3.5 text-[#b58d50]" />
-                Your business, in one place
+                Your property pipeline
               </div>
 
               <div className="absolute bottom-4 left-4 right-4 rounded-[1.2rem] border border-white/70 bg-white/95 p-4 shadow-[0_14px_32px_#233d2c20] backdrop-blur sm:bottom-6 sm:left-6 sm:right-6 sm:p-5">
@@ -150,24 +150,24 @@ export function Hero() {
                     </span>
                     <div>
                       <p className="text-xs font-bold text-[#183d31] sm:text-sm">
-                        New buyer inquiry
+                        Viewing to arrange
                       </p>
                       <p className="mt-0.5 text-[10px] text-[#718078] sm:text-xs">
-                        Lekki, Lagos · 4 minutes ago
+                        Lekki, Lagos · Amara Okafor
                       </p>
                     </div>
                   </div>
                   <span className="rounded-full bg-[#edf3e8] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-[#4c7554] sm:text-[10px]">
-                    Follow up
+                    Tomorrow
                   </span>
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-[#183d3110] pt-3">
                   <span className="flex items-center gap-1.5 text-[10px] font-medium text-[#758279] sm:text-xs">
                     <MessageCircle className="size-3.5" />
-                    WhatsApp preferred
+                    3-bed terrace
                   </span>
                   <span className="flex items-center gap-1 text-[10px] font-semibold text-[#315344] sm:text-xs">
-                    View details <ArrowRight className="size-3.5" />
+                    ₦145M <ArrowRight className="size-3.5" />
                   </span>
                 </div>
               </div>
@@ -176,10 +176,10 @@ export function Hero() {
             <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-4 sm:px-3 sm:pt-5">
               <div>
                 <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#79877b]">
-                  NaijaNest workspace
+                  Live pipeline
                 </p>
                 <p className="mt-1 font-serif text-base font-semibold text-[#244636] sm:text-lg">
-                  A little more room to grow.
+                  Every lead has a next step.
                 </p>
               </div>
               <div className="flex size-9 items-center justify-center rounded-full bg-[#164334] text-[#f2d28d]">
@@ -193,8 +193,8 @@ export function Hero() {
               <MessageCircle className="size-4" />
             </span>
             <span>
-              <span className="block text-[10px] font-bold text-[#264537]">Never miss</span>
-              <span className="block text-[10px] text-[#77847a]">a good conversation</span>
+              <span className="block text-[10px] font-bold text-[#264537]">One clear place</span>
+              <span className="block text-[10px] text-[#77847a]">for every conversation</span>
             </span>
           </div>
         </div>

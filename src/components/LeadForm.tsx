@@ -99,21 +99,22 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
         <div className="max-w-lg">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a17d47] sm:text-[11px]">
-            Your next chapter starts here
+            Optional account setup
           </p>
           <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#173c31] sm:text-5xl">
-            Make room for better business.
+            Try the workspace first. Add an account when you need one.
           </h2>
           <p className="mt-5 text-sm leading-7 text-[#68786e] sm:text-base">
-            Create your NaijaNest account and keep buyer details, follow-ups and
-            next steps together in one workspace.
+            The free browser workspace is available without signing up. This
+            form creates a Firebase profile for teams that have configured
+            their own Firebase project.
           </p>
 
           <div className="mt-9 space-y-4">
             {[
-              "Built around Nigerian property conversations",
-              "Buyer context and follow-ups, together",
-              "Your account and profile, protected by Firebase",
+              "Free demo tools work without an API key",
+              "Lead details stay in this browser in demo mode",
+              "Optional account setup needs Firebase configuration",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#dce8d9] text-[#47714f]">
@@ -131,7 +132,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
               <ShieldCheck className="size-5" />
             </span>
             <p className="max-w-xs text-xs leading-5 text-[#6e7c72]">
-              Firestore rules restrict your profile to its authenticated owner.
+              Account profiles use Firebase Authentication and Firestore.
             </p>
           </div>
         </div>
@@ -160,10 +161,10 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                 <div className="mb-7 flex items-start justify-between gap-4">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#a17d47]">
-                      Start with the essentials
+                      Optional cloud account
                     </p>
                     <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#173c31] sm:text-[28px]">
-                      Create your account
+                      Create a profile
                     </h3>
                   </div>
                   <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl bg-[#edf1e9] text-[#638267] sm:flex">
@@ -361,7 +362,7 @@ export function LeadForm({ selectedPlan, onPlanChange }: Props) {
                       </>
                     ) : (
                       <>
-                        Create my account
+                        Create my profile
                         <ArrowRight className="ml-2 size-4" />
                       </>
                     )}

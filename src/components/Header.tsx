@@ -3,9 +3,9 @@ import { ArrowUpRight, Home, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const links = [
-  { label: "Platform", href: "#features" },
+  { label: "Workspace", href: "/workspace" },
+  { label: "What it does", href: "#features" },
   { label: "How it works", href: "#how" },
-  { label: "Our approach", href: "#about" },
 ];
 
 export function Header() {
@@ -45,8 +45,8 @@ export function Header() {
             asChild
             className="h-11 rounded-full bg-[#164334] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_#16433420] hover:bg-[#0f3528]"
           >
-            <a href="#lead">
-              Start for free
+            <a href="/workspace">
+              Open free workspace
               <ArrowUpRight className="ml-2 size-4" />
             </a>
           </Button>
@@ -86,7 +86,7 @@ export function Header() {
               className="mt-3 h-11 rounded-full bg-[#164334] text-white hover:bg-[#0f3528]"
             >
               <a href="#lead" onClick={() => setOpen(false)}>
-                Start for free
+                Open free workspace
                 <ArrowUpRight className="ml-2 size-4" />
               </a>
             </Button>

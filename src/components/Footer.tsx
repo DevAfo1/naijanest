@@ -15,8 +15,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#d3ddd3]/65">
-              A thoughtful workspace for Nigerian property professionals and the
-              conversations that move business forward.
+              A practical workspace for Nigerian property teams to organize
+              inquiries, follow-ups and deal progress.
             </p>
           </div>
 
@@ -25,9 +25,10 @@ export function Footer() {
               Explore
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-[#e6ebe3]/75">
-              <li><a href="#features" className="transition-colors hover:text-white">Platform</a></li>
+              <li><a href="#features" className="transition-colors hover:text-white">What it does</a></li>
               <li><a href="#how" className="transition-colors hover:text-white">How it works</a></li>
-              <li><a href="#lead" className="transition-colors hover:text-white">Get started</a></li>
+              <li><a href="/workspace" className="transition-colors hover:text-white">Open workspace</a></li>
+              <li><a href="#lead" className="transition-colors hover:text-white">Optional account</a></li>
             </ul>
           </div>
 
