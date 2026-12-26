@@ -34,11 +34,10 @@ without Firebase configuration.
 2. In Firebase Authentication, enable the Email/Password sign-in provider and
    add the deployed Vercel domain under Authorized domains.
 3. Create a Cloud Firestore database in Native mode.
-4. Copy `.env.example` to `.env.local` and fill in the Firebase web app's
-   configuration. Set the same `VITE_FIREBASE_*` variables in the Vercel
-   project's Environment Variables for Production, Preview, and Development.
-   Firebase Analytics initializes when a measurement ID is configured and the
-   browser supports Analytics.
+4. The app includes the Firebase web app's public configuration as defaults.
+   To override it locally, copy `.env.example` to `.env.local`; you can also set
+   `VITE_FIREBASE_*` variables in Vercel for a different Firebase project.
+   Firebase Analytics initializes when the browser supports Analytics.
 5. Publish the included Firestore rules with the Firebase CLI:
 
    ```sh
@@ -48,6 +47,6 @@ without Firebase configuration.
 The sign-up form creates an Email/Password account and stores the profile at
 `users/{uid}`. Firestore rules limit profile reads and writes to that
 authenticated user. Passwords are handled by Firebase Authentication and are
-never written to Firestore. Firebase web configuration is public client configuration; access control is
-enforced by Authentication and Firestore rules. Account profiles are separate
-from the browser-local demo workspace.
+never written to Firestore. Firebase web configuration is public client
+configuration; access control is enforced by Authentication and Firestore
+rules. Account profiles are separate from the browser-local demo workspace.

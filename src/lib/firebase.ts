@@ -8,45 +8,38 @@ import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore/lite";
 
-function requireConfigValue(value: string | undefined, key: string) {
-  if (!value?.trim()) {
-    throw new Error(
-      `Firebase is not configured. Set ${key} and the other VITE_FIREBASE_* values.`,
-    );
-  }
-
-  return value.trim();
-}
+const defaultFirebaseConfig: FirebaseOptions = {
+  apiKey: "AIzaSyB77FxL-gULNMra9tRTAnb4Zg1cGWk6AZc",
+  authDomain: "naijanest-a5a18.firebaseapp.com",
+  projectId: "naijanest-a5a18",
+  storageBucket: "naijanest-a5a18.firebasestorage.app",
+  messagingSenderId: "189341727756",
+  appId: "1:189341727756:web:972a50bb977e0b48d34229",
+  measurementId: "G-RC83385N3E",
+};
 
 function getFirebaseConfig(): FirebaseOptions {
-  const optionalConfig: Partial<FirebaseOptions> = {};
-  const storageBucket = import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim();
-  const messagingSenderId =
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim();
-  const measurementId = import.meta.env.VITE_FIREBASE_MEASUREMENT_ID?.trim();
-
-  if (storageBucket) optionalConfig.storageBucket = storageBucket;
-  if (messagingSenderId) optionalConfig.messagingSenderId = messagingSenderId;
-  if (measurementId) optionalConfig.measurementId = measurementId;
-
   return {
-    apiKey: requireConfigValue(
-      import.meta.env.VITE_FIREBASE_API_KEY,
-      "VITE_FIREBASE_API_KEY",
-    ),
-    authDomain: requireConfigValue(
-      import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-      "VITE_FIREBASE_AUTH_DOMAIN",
-    ),
-    projectId: requireConfigValue(
-      import.meta.env.VITE_FIREBASE_PROJECT_ID,
-      "VITE_FIREBASE_PROJECT_ID",
-    ),
-    appId: requireConfigValue(
-      import.meta.env.VITE_FIREBASE_APP_ID,
-      "VITE_FIREBASE_APP_ID",
-    ),
-    ...optionalConfig,
+    apiKey:
+      import.meta.env.VITE_FIREBASE_API_KEY?.trim() ||
+      defaultFirebaseConfig.apiKey,
+    authDomain:
+      import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim() ||
+      defaultFirebaseConfig.authDomain,
+    projectId:
+      import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim() ||
+      defaultFirebaseConfig.projectId,
+    storageBucket:
+      import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim() ||
+      defaultFirebaseConfig.storageBucket,
+    messagingSenderId:
+      import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim() ||
+      defaultFirebaseConfig.messagingSenderId,
+    appId:
+      import.meta.env.VITE_FIREBASE_APP_ID?.trim() || defaultFirebaseConfig.appId,
+    measurementId:
+      import.meta.env.VITE_FIREBASE_MEASUREMENT_ID?.trim() ||
+      defaultFirebaseConfig.measurementId,
   };
 }
 
@@ -64,10 +57,6 @@ export function getFirebaseServices() {
 }
 
 export async function initializeFirebaseAnalytics() {
-  if (!import.meta.env.VITE_FIREBASE_MEASUREMENT_ID?.trim()) {
-    return false;
-  }
-
   if (!(await isSupported())) {
     return false;
   }
