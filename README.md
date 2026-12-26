@@ -1,8 +1,9 @@
 # NaijaNest
 
-A lead-capture and follow-up workspace for Nigerian real estate agents and
-developers. Firebase Authentication creates agent accounts, and Cloud Firestore
-stores each agent's workspace profile.
+A property-sales workspace for Nigerian real estate agents and developers.
+The free demo includes inquiry tracking, pipeline stages, follow-up dates,
+message drafts, and CSV export. Demo data is saved in the current browser and
+does not require an API key or account.
 
 ## Development
 
@@ -12,6 +13,20 @@ npm run dev
 ```
 
 Create a production build with `npm run build`.
+
+## Free workspace demo
+
+Open `/workspace` to try the local demo. Add and search inquiries, change deal
+stages, schedule follow-ups, prepare messages to copy into WhatsApp or email,
+and export the inquiry list as CSV. Messages are never sent automatically.
+Workspace data stays in that browser's local storage; it is not synced between
+devices or shared with a team.
+
+## Optional Firebase account
+
+Creating an account from the landing page requires a Firebase project with
+Authentication and Firestore configured. The workspace demo itself works
+without Firebase configuration.
 
 ## Firebase setup
 
@@ -33,7 +48,4 @@ The sign-up form creates an Email/Password account and stores the profile at
 authenticated user. Passwords are handled by Firebase Authentication and are
 never written to Firestore. Firebase web configuration is public client
 configuration; access control is enforced by Authentication and Firestore
-rules.
-
-The current site creates accounts and profiles; it does not yet include a
-separate sign-in screen or authenticated workspace dashboard.
+rules. Account profiles are separate from the browser-local demo workspace.
