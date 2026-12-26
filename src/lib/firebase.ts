@@ -1,4 +1,10 @@
-import { getApp, getApps, initializeApp } from "firebase/app";
+import {
+  getApp,
+  getApps,
+  initializeApp,
+  type FirebaseOptions,
+} from "firebase/app";
+import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore/lite";
 
@@ -12,8 +18,18 @@ function requireConfigValue(value: string | undefined, key: string) {
   return value.trim();
 }
 
-export function getFirebaseServices() {
-  const config = {
+function getFirebaseConfig(): FirebaseOptions {
+  const optionalConfig: Partial<FirebaseOptions> = {};
+  const storageBucket = import.meta.env.VITE_FIREBASE_STORAGE_BUCKET?.trim();
+  const messagingSenderId =
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim();
+  const measurementId = import.meta.env.VITE_FIREBASE_MEASUREMENT_ID?.trim();
+
+  if (storageBucket) optionalConfig.storageBucket = storageBucket;
+  if (messagingSenderId) optionalConfig.messagingSenderId = messagingSenderId;
+  if (measurementId) optionalConfig.measurementId = measurementId;
+
+  return {
     apiKey: requireConfigValue(
       import.meta.env.VITE_FIREBASE_API_KEY,
       "VITE_FIREBASE_API_KEY",
@@ -30,12 +46,32 @@ export function getFirebaseServices() {
       import.meta.env.VITE_FIREBASE_APP_ID,
       "VITE_FIREBASE_APP_ID",
     ),
+    ...optionalConfig,
   };
+}
 
-  const app = getApps().length ? getApp() : initializeApp(config);
+function getFirebaseApp() {
+  const config = getFirebaseConfig();
+  return getApps().length ? getApp() : initializeApp(config);
+}
 
+export function getFirebaseServices() {
+  const app = getFirebaseApp();
   return {
     auth: getAuth(app),
     db: getFirestore(app),
   };
+}
+
+export async function initializeFirebaseAnalytics() {
+  if (!import.meta.env.VITE_FIREBASE_MEASUREMENT_ID?.trim()) {
+    return false;
+  }
+
+  if (!(await isSupported())) {
+    return false;
+  }
+
+  getAnalytics(getFirebaseApp());
+  return true;
 }
